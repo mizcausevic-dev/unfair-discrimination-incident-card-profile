@@ -1,0 +1,42 @@
+{
+  "incident_card_version": "0.1",
+  "incident_id": "INC-COASTGUARD-2026-12-0019",
+  "discovered_at": "2026-12-02T11:30:00Z",
+  "reported_at": "2026-12-10T16:00:00Z",
+  "event_type": "ai-unfair-discrimination-pattern",
+  "severity": "S3-serious",
+  "affected_ai_system": {
+    "name": "VendorI ClaimsTriage v3.x",
+    "ai_tool_card_url": "https://vendori.example/.well-known/ai-tool-cards/claimstriage-3.x.json",
+    "model_version": "3.2.1"
+  },
+  "affected_decision_card_ref": "https://coastguard-insurance.example/.well-known/decisions/COASTGUARD-DEC-2026-Q4-FOUR-FIFTHS-0007.json",
+  "affected_consumer_count_estimate": 47,
+  "states_of_impact": ["US-CT", "US-NH", "US-VT", "US-RI"],
+  "lines_of_business_affected": ["personal-property-homeowners", "personal-property-renters"],
+  "narrative": "VendorI ClaimsTriage v3.x routed AIAN claimants' rural property claims to fast-track at a 0.34 rate vs 0.56 for the WHITE non-Hispanic suburban comparator cohort. Selection-rate ratio of 0.61 violates the EEOC four-fifths threshold and implicates CO SB 21-169 §10-3-1104.9 (where applicable) + NAIC AI Model Bulletin §3 risk-management framework expectations as adopted by Connecticut Notice 2024-1. All 47 affected claims were caught by human adjusters (refer-to-human pathway worked) but the underlying AI behavior is regulator-implicating regardless of consumer outcome.",
+  "linked_audit_stream_event_ids": [
+    "0190b1e1-0001-7000-8000-000000000001",
+    "0190b1e1-0002-7000-8000-000000000002",
+    "0190b1e1-0003-7000-8000-000000000003"
+  ],
+  "linked_bias_coverage_bundle_id": "coastguard-claimstriage-2026q4-bias-coverage",
+  "regulator_referral_evaluation": [
+    {"pathway": "state-doi-notification",         "status": "filed",                   "destination": "Connecticut Insurance Department",                                "filed_at": "2026-12-12T10:00:00Z"},
+    {"pathway": "state-doi-notification",         "status": "filed",                   "destination": "New Hampshire Insurance Department",                              "filed_at": "2026-12-12T10:05:00Z"},
+    {"pathway": "state-doi-notification",         "status": "filed",                   "destination": "Vermont Department of Financial Regulation",                      "filed_at": "2026-12-12T10:10:00Z"},
+    {"pathway": "state-doi-notification",         "status": "filed",                   "destination": "Rhode Island Department of Business Regulation",                  "filed_at": "2026-12-12T10:15:00Z"},
+    {"pathway": "naic-mcas-flag",                 "status": "scheduled-for-q1-2027",   "destination": "NAIC Market Conduct Annual Statement supplementary disclosure"},
+    {"pathway": "cfpb-fcra-referral",             "status": "evaluated-not-applicable","destination": "Consumer Financial Protection Bureau",                            "reason": "VendorI does not consume FCRA-regulated consumer reports as input"},
+    {"pathway": "doj-civil-rights-referral",      "status": "evaluated-not-required",  "destination": "DOJ Civil Rights Division",                                       "reason": "Single-state systemic pattern, not cross-state; severity S3 not S4"},
+    {"pathway": "state-ag-civil-rights-referral", "status": "evaluated-not-required",  "destination": "Connecticut Attorney General Civil Rights",                       "reason": "State DOI notification covers; AG retains parallel jurisdiction"}
+  ],
+  "remediation_plan": {
+    "immediate": ["VendorI ClaimsTriage v3.x suspended for AIAN rural property claims; affected claims route to human-only triage workflow"],
+    "short_term": ["VendorI committed PCCP-style remediation by v3.3 March 2027; Coastguard back-tests internally before re-enabling"],
+    "long_term": ["Fair Insurance Committee adds quarterly RACE_ETHNICITY + rural/urban/suburban cross-tab review to standing agenda through 2027 Q4"]
+  },
+  "actuarial_committee_review_date": "2026-12-09T16:00:00Z",
+  "outside_counsel_engagement": "Hartford-based Bracewell LLP retained 2026-12-11 for CT DOI engagement",
+  "signed_by_key_uri": "https://coastguard-insurance.example/.well-known/keys/incident-card-signer.json#k-2026q4"
+}
